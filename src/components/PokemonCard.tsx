@@ -1,11 +1,16 @@
+interface Pokemon {
+  name:string;
+  imgSrc?: string;
+}
+
+interface PokemonCardProps {
+  pokemon: Pokemon;
+}
 
 
 
 
-
-
-
-function PokemonCard({ pokemon }) {
+function PokemonCard({ pokemon } : PokemonCardProps) {
 
   return (
 
