@@ -46,7 +46,7 @@ return (
     <div>
       <nav>
         {pokemonList.map((pokemon) => (
-          <button>{pokemon.name}</button>
+         <button key={pokemon.name}>{pokemon.name}</button>
         ))}
       </nav>
       <PokemonCard pokemon={pokemon} />
