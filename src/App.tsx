@@ -1,7 +1,7 @@
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect } from "react"; // ← ajouter useEffect
 import PokemonCard from "./components/PokemonCard";
-import NavBar from "./components/Navbar";
+import NavBar from "./components/NavBar";
 
 type Pokemon = {
   name: string;
@@ -31,6 +31,11 @@ const pokemonList: Pokemon[] = [
 function App() {
   const [pokemonName, setPokemonName] = useState("bulbasaur");
 
+  
+  useEffect(() => {
+    alert("hello pokemon trainer :)");
+  }, []);
+
   const pokemon = pokemonList.find((pokemon) => pokemon.name === pokemonName);
 
   if (pokemon == null) {
@@ -39,17 +44,10 @@ function App() {
 
   return (
     <div>
-       <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList} />
-    <PokemonCard pokemon={pokemon} />
+      <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList} />
+      <PokemonCard pokemon={pokemon} />
     </div>
   );
 }
 
 export default App;
-
-
-
-
-
-
-
