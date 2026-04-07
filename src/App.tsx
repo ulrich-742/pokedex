@@ -1,6 +1,7 @@
 import "./App.css";
 import { useState } from "react";
 import PokemonCard from "./components/PokemonCard";
+import NavBar from "./components/Navbar";
 
 type Pokemon = {
   name: string;
@@ -36,19 +37,10 @@ function App() {
     throw new Error("Invalid pokemon name");
   }
 
- return (
+  return (
     <div>
-      <nav>
-      {pokemonList.map((pokemon) => (
-          <button
-            type="button"
-            key={pokemon.name}
-            onClick={() => setPokemonName(pokemon.name)}
-            > {pokemon.name}
-          </button>
-        ))}
-      </nav>
-       <PokemonCard pokemon={pokemon} />
+       <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList} />
+    <PokemonCard pokemon={pokemon} />
     </div>
   );
 }
